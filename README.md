@@ -3,7 +3,6 @@
 Parcial práctico de `Machine Learning` para detección de fraude bancario con `PySpark` y `Docker`.
 
 **Estudiante:** Natalia Zárate  
-**Curso:** Estadística  
 **Modelo asignado:** Elastic Net en PySpark
 
 ## Descripción
@@ -101,16 +100,3 @@ El archivo `submission.csv` debe conservar exactamente las columnas:
 ```text
 id,Class
 ```
-
-## Notas importantes
-
-- La semilla usada en las divisiones aleatorias corresponde a los últimos 4 dígitos de la cédula de la estudiante.
-- La comparación local de modelos se hace sobre `validation`.
-- La calificación del `40%` asociada al `F1-Score` depende de la evaluación externa sobre el conjunto de prueba oculto.
-- El notebook incluye la bitácora de experimentos del modelo asignado, la partición con semilla personal y el análisis de errores específicos solicitados en el parcial.
-
-## Solución de problemas
-
-- Si `docker compose` no inicia, verificar que `Docker Desktop` esté abierto y que el motor esté en ejecución.
-- Si Jupyter no muestra cambios recientes del notebook, recargar la pestaña y reiniciar el kernel.
-- Si una celda final no muestra resultados actualizados, volver a ejecutar desde esa sección o correr todo el notebook desde el inicio.
