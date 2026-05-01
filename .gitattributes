@@ -1,0 +1,2 @@
+datos/train.csv filter=lfs diff=lfs merge=lfs -text
+datos/test.csv filter=lfs diff=lfs merge=lfs -text
