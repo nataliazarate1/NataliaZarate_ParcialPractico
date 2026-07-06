@@ -3,7 +3,7 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    container_name: parcial_ml_2026
+    container_name: fraude_bancario_pyspark
     ports:
       - "8888:8888"
       - "4040:4040"

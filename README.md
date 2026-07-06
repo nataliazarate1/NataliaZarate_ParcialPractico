@@ -1,84 +1,20 @@
-# NataliaZarate_ParcialPractico
+# Detección de fraude bancario con PySpark y Docker
 
-Parcial práctico de `Machine Learning` para detección de fraude bancario con `PySpark` y `Docker`.
+Proyecto de machine learning orientado a detectar transacciones bancarias fraudulentas usando PySpark en un entorno reproducible con Docker.
 
-**Estudiante:** Natalia Zárate  
-**Modelo asignado:** Elastic Net en PySpark
+## Resumen ejecutivo
 
-## Descripción
+El objetivo es construir y comparar modelos de clasificación para identificar transacciones potencialmente fraudulentas en un problema con fuerte desbalance de clases. El flujo incluye análisis exploratorio, preparación de datos, entrenamiento de modelos, comparación de métricas y generación de predicciones para un conjunto de prueba.
 
-Este repositorio contiene la solución del parcial práctico de detección de fraude bancario. El desarrollo se concentra en un notebook de `Jupyter` ejecutado dentro de `Docker`, donde se realiza:
+## Modelos evaluados
 
-- carga y revisión de los datos
-- análisis descriptivo y EDA
-- tratamiento del desbalance de clases
-- comparación de tres modelos de clasificación
-- análisis de errores en validación
-- generación de archivos `submission` para evaluación externa
+- Regresión logística como línea base
+- Random Forest
+- Elastic Net en PySpark
 
-Los tres modelos evaluados son:
+## Resultados principales
 
-- `Logistic Regression` como línea base
-- `Random Forest`
-- `Elastic Net` como modelo asignado
-
-## Estructura del repositorio
-
-- `datos/`: archivos `train.csv`, `test.csv` y `sample_submission.csv`
-- `docker/`: `Dockerfile` y `docker-compose.yml`
-- `notebooks/parcial_NataliaZarate.ipynb`: notebook principal del parcial
-- `submission.csv`: archivo principal de predicción para entrega
-- `reporte.pdf`: reporte final de máximo una página
-- `README.md`: guía de ejecución y contenido del proyecto
-
-## Requisitos
-
-- `Docker Desktop` instalado y en ejecución
-- puerto `8888` disponible en la máquina local
-
-## Ejecución con Docker
-
-Desde la raíz del proyecto ejecutar:
-
-```bash
-docker compose -f docker/docker-compose.yml up --build
-```
-
-Luego abrir en el navegador:
-
-- [http://localhost:8888/lab?token=ml2026](http://localhost:8888/lab?token=ml2026)
-
-## Notebook principal
-
-El archivo central del trabajo es [parcial_NataliaZarate.ipynb](</C:/Users/zarat/Downloads/Parcial_Practico/notebooks/parcial_NataliaZarate.ipynb>).
-
-El flujo esperado es:
-
-1. Abrir el notebook en Jupyter.
-2. Verificar la configuración inicial y la semilla del ejercicio.
-3. Ejecutar las celdas de arriba hacia abajo.
-4. Revisar la comparación de modelos en `validation`.
-5. Generar `submission.csv` al final del notebook.
-
-## Resumen metodológico
-
-El notebook fue organizado por módulos para que el análisis sea reproducible y fácil de sustentar:
-
-- configuración e importación de librerías
-- creación de la sesión `Spark`
-- carga y validación de los datos
-- análisis descriptivo y exploratorio
-- partición `train` y `validation` con semilla personal
-- ajuste de `Logistic Regression`
-- ajuste de `Random Forest`
-- bitácora de experimentos y ajuste de `Elastic Net`
-- comparación final de métricas
-- análisis de errores específicos
-- generación de predicciones sobre `test`
-
-## Resultados principales en validation
-
-La comparación interna entre modelos se realiza sobre el conjunto de `validation`, ya que `test.csv` no contiene la variable `Class`.
+Evaluación interna sobre el conjunto de validación:
 
 | Modelo | Precision | Recall | F1 | AUC |
 |---|---:|---:|---:|---:|
@@ -86,17 +22,77 @@ La comparación interna entre modelos se realiza sobre el conjunto de `validatio
 | Random Forest | 0.8491 | 0.7627 | 0.8036 | 0.9794 |
 | Elastic Net | 0.7885 | 0.6949 | 0.7387 | 0.9884 |
 
-En la ejecución documentada del notebook, `Random Forest` obtuvo el mejor `F1` en `validation`, por lo que quedó como modelo principal provisional para `submission.csv`. `Elastic Net` mejoró de manera importante frente a la primera versión y quedó como una segunda alternativa sólida dentro de la comparación.
+El modelo Random Forest obtuvo el mejor F1 en validación, mientras que Elastic Net logró un AUC competitivo y se mantuvo como una alternativa interpretable dentro del análisis.
 
-## Archivos de salida
+## Metodología
 
-La sección final del notebook genera:
+1. Carga y validación inicial de los datos.
+2. Análisis exploratorio para revisar distribución de variables y desbalance de clases.
+3. Partición de entrenamiento y validación.
+4. Entrenamiento de modelos con PySpark MLlib.
+5. Comparación mediante precision, recall, F1 y AUC.
+6. Análisis de errores y generación de archivo de predicción.
 
-- `submission.csv` como archivo principal de entrega
-- archivos auxiliares por modelo para comparación externa sobre `test`, si se ejecuta la sección final completa
-
-El archivo `submission.csv` debe conservar exactamente las columnas:
+## Estructura del repositorio
 
 ```text
-id,Class
+.
+├── datos/
+│   ├── train.csv
+│   ├── test.csv
+│   └── sample_submission.csv
+├── docker/
+│   ├── Dockerfile
+│   └── docker-compose.yml
+├── notebooks/
+│   └── parcial_NataliaZarate.ipynb
+├── reporte.pdf
+├── submission.csv
+├── .gitattributes
+├── .gitignore
+└── README.md
 ```
+
+## Herramientas utilizadas
+
+- Python
+- PySpark
+- Spark MLlib
+- Docker
+- JupyterLab
+- scikit-learn
+- pandas
+- matplotlib
+- seaborn
+
+## Ejecución con Docker
+
+Desde la raíz del proyecto:
+
+```bash
+docker compose -f docker/docker-compose.yml up --build
+```
+
+Luego abrir JupyterLab en:
+
+```text
+http://localhost:8888/lab?token=ml2026
+```
+
+Ejecutar el notebook principal:
+
+```text
+notebooks/parcial_NataliaZarate.ipynb
+```
+
+## Datos
+
+Los archivos principales de datos están en `datos/` y se administran con Git LFS debido a su tamaño. Para reproducir el flujo completo se requieren:
+
+- `datos/train.csv`
+- `datos/test.csv`
+- `datos/sample_submission.csv`
+
+## Valor del proyecto
+
+Este proyecto muestra un flujo completo de machine learning para riesgo/fraude: preparación de datos, modelamiento en PySpark, manejo de clases desbalanceadas, comparación de métricas y generación de predicciones reproducibles en Docker.

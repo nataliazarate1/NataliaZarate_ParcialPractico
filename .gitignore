@@ -1,9 +1,12 @@
 # Jupyter
 notebooks/.ipynb_checkpoints/
+.ipynb_checkpoints/
 
 # Python
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
 
 # Salidas auxiliares no requeridas en la entrega final
 submission_logistic_regression.csv
@@ -12,3 +15,8 @@ submission_elastic_net.csv
 
 # Material de apoyo local
 Parcial_Practico_Instrucciones.pdf
+
+# Entornos y secretos locales
+.env
+.venv/
+venv/
